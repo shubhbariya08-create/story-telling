@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost in Her Eyes</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top, #1b2749, #090a1a);
+  font-family: 'Georgia', serif;
+  color:#f5f5f5;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.screen{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:opacity 0.8s ease;
+}
+
+.active{
+  opacity:1;
+}
+
+.diary{
+  width:85%;
+  max-width:800px;
+  min-height:60%;
+  backdrop-filter:blur(12px);
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:20px;
+  padding:40px;
+  box-shadow:0 0 40px rgba(0,0,0,0.6);
+  position:relative;
+}
+
+.part{
+  position:absolute;
+  top:15px;
+  left:25px;
+  font-size:14px;
+  color:#ffd86b;
+  text-shadow:0 0 8px rgba(255,216,107,0.7);
+}
+
+.title-center{
+  position:absolute;
+  top:15px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:16px;
+  color:#ffd86b;
+  text-shadow:0 0 8px rgba(255,216,107,0.7);
+}
+
+.text{
+  margin-top:40px;
+  font-size:18px;
+  line-height:1.7;
+  min-height:200px;
+}
+
+.btn{
+  margin-top:30px;
+  padding:10px 20px;
+  border:1px solid #ffd86b;
+  background:transparent;
+  color:#ffd86b;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn:hover{
+  background:#ffd86b;
+  color:#000;
+}
+
+.heart-start{
+  width:90px;
+  height:90px;
+  background:#ff9fc9;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:20px auto;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(255,159,201,0.7);
+}
+</style>
+</head>
+<body>
+
+<!-- Opening Screen -->
+<div class="screen active" id="startScreen">
+  <div class="diary" style="text-align:center;">
+    <div class="text" id="startText"></div>
+    <div class="heart-start" onclick="nextScreen()">❤️</div>
+    <div style="font-size:14px; opacity:0.7;">Tap the heart to begin</div>
+  </div>
+</div>
+
+<!-- Diary Screen -->
+<div class="screen" id="storyScreen">
+  <div class="diary">
+    <div class="part" id="partLabel"></div>
+    <div class="title-center" id="centerTitle"></div>
+    <div class="text" id="storyText"></div>
+    <button class="btn" id="nextBtn" onclick="nextScreen()">Next Part →</button>
+  </div>
+</div>
+
+<script>
+
+const screens = ["startScreen","storyScreen"];
+let currentIndex = -1;
+let storyIndex = 0;
+
+const storyParts = [
+
+`16 June 2023 — just a normal day when I first saw you. It was only a simple feeling then. But on 30 November 2023, in just five seconds of conversation, everything changed. Your hair moving with the air, your expressions while talking — something inside me shifted. That day I decided to begin a new journey.`,
+
+`When you were in 10th standard, I would come every day, running to the second floor first just to keep my eyes on your classroom door. Sometimes I would come near your tuition and even to the place where we first met, just to see you.
+
+When you were in 11th standard, I would wait daily till 12:30 p.m. just to see your face. During my lab periods and your computer lab, I came out more than five times just to see you. In recess also, many times I came near your class.`,
+
+`This journey became golden. Sometimes I would quietly visit the place where we first met. I climbed 800 steps at Mansa Devi — first asking God to make me strong enough to become a better person, and second praying for your happiness and success in your boards. I kept Friday fasts and even full Shravan month upvas only wishing you strength, success and a constant smile.`,
+
+`After two years of silent efforts, on 30 November 2025, I decided it was the right time to speak. For almost a month I waited near the school gate, followed you till you reached home, took three to four rounds near your house, and every day our unintentional eye contact from the stairs became the best part of my life. When you drove and your hair blew in the air, that beauty cannot be described in words. Finally, I confessed.`,
+
+`The day I asked for just 10–15 minutes of your time, you listened. Our talk wasn’t fully complete, and I went home thinking I might never get another chance. But the next day, without hesitation, you trusted me and shared your Snap ID. Without knowing much about me, you became my friend — and that meant more than you know.`,
+
+`In a very short time I understood what kind of person you are — genuine, caring, soft-hearted. People said many things about you, and yes, at first I decoded them wrongly. But when I saw with my own eyes, I believed the truth. You hid certain things only to protect my peace, thinking I would be hurt. That rare thinking made me respect you even more.`,
+
+`This phase was the hardest for both of us. Yes, I was hurt, and yes, you felt guilt. But even in that time, you supported me, asked about my health, and stood beside me. Not everyone can do that. Sometimes life forces us to choose between breaking hearts or protecting the person we love. My choice will always be to protect your happiness.`
+
+];
+
+const sorryNote = `Yes, I know things have hurt, and maybe I didn’t deserve everything — but my efforts were always real. At that time, your “yes” meant a lot to me, but I slowly realized something more important: your smile matters more than anything in my life. I would never intentionally hurt you. If discussing certain topics made you sad or guilty, I’m truly sorry.
+
+From now, I only want to protect your peace, your comfort, and your smile. You will always be my priority — not for now, but forever. I want to be someone who makes you comfortable, understands you, and protects your happiness with respect and positivity.`;
+
+
+const surpriseNote = `Believe me, I haven’t seen a girl like you. You are so pretty — your eyes, your smile, your expressions… that’s why you are my expression queen. And your heart is even more beautiful.
+
+When your hair blows in the air, it feels like even the wind is proud to move around you. Just tell me — what are they whispering?`;
+
+
+
+function typeWriter(text, element, callback){
+  element.innerHTML="";
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      element.innerHTML += text.charAt(i) === "\n" ? "<br>" : text.charAt(i);
+      i++;
+      setTimeout(typing,35);
+    }else{
+      if(callback) callback();
+    }
+  }
+  typing();
+}
+
+function nextScreen(){
+
+  if(currentIndex===-1){
+    document.getElementById("startScreen").classList.remove("active");
+    document.getElementById("storyScreen").classList.add("active");
+    currentIndex=0;
+    showStory();
+    return;
+  }
+
+  if(storyIndex < storyParts.length-1){
+    storyIndex++;
+    showStory();
+  }else if(storyIndex === storyParts.length-1){
+    storyIndex++;
+    showSorry();
+  }else if(storyIndex === storyParts.length){
+    storyIndex++;
+    showSurprise();
+  }
+}
+
+function showStory(){
+  document.getElementById("partLabel").innerText="Part "+(storyIndex+1);
+  document.getElementById("centerTitle").innerText="";
+  typeWriter(storyParts[storyIndex], document.getElementById("storyText"));
+}
+
+function showSorry(){
+  document.getElementById("partLabel").innerText="";
+  document.getElementById("centerTitle").innerText="Sorry Note";
+  typeWriter(sorryNote, document.getElementById("storyText"));
+  document.getElementById("nextBtn").innerText="🌸 Small Surprise";
+}
+
+function showSurprise(){
+  document.getElementById("partLabel").innerText="";
+  document.getElementById("centerTitle").innerText="";
+  document.getElementById("nextBtn").style.display="none";
+  typeWriter(surpriseNote, document.getElementById("storyText"));
+}
+
+typeWriter("I promised you a story… Today, I’m completing that promise.", document.getElementById("startText"));
+
+</script>
+
+</body>
+</html>
